@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Logo Maker</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Lobster&family=Pacifico&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+  <h1>Mini Logo Maker</h1>
+
+  <div class="controls">
+    <input type="text" id="brandInput" placeholder="Enter Brand Name">
+    <input type="color" id="color1" value="#ff6b6b">
+    <input type="color" id="color2" value="#ffe259">
+    <select id="shapePicker">
+      <option value="circle">Circle</option>
+      <option value="square">Square</option>
+      <option value="oval">Oval</option>
+    </select>
+    <select id="fontPicker">
+      <option value="Arial">Arial</option>
+      <option value="'Roboto', sans-serif">Roboto</option>
+      <option value="'Lobster', cursive">Lobster</option>
+      <option value="'Pacifico', cursive">Pacifico</option>
+      <option value="'Oswald', sans-serif">Oswald</option>
+      <option value="'Courier New', monospace">Courier New</option>
+      <option value="Impact">Impact</option>
+    </select>
+    <button id="generateBtn">Generate Logo</button>
+    <button id="downloadBtn">Download PNG</button>
+  </div>
+
+  <div id="logoContainer">
+    <svg id="logoSVG" width="300" height="300" viewBox="0 0 300 300">
+      <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff6b6b"/>
+          <stop offset="100%" stop-color="#ffe259"/>
+        </linearGradient>
+      </defs>
+      <circle id="shape" cx="150" cy="150" r="120" fill="url(#grad)"/>
+      <text id="brandName" x="150" y="150" text-anchor="middle" alignment-baseline="middle" fill="white" font-size="48" font-weight="bold">BRAND</text>
+    </svg>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
